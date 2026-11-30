@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lihat profil dan informasi akademik siswa">
+    <title>Data Siswa | SIAS</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/siswa.js" defer></script>
+</head>
+<body class="has-sidebar">
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img class="brand-logo" src="image/logo-cibening.webp" alt="Logo Cibening">
+            <span class="brand-label">SIAS</span>
+        </a>
+        <button class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="primaryNav" aria-label="Ciutkan navigasi">
+            <span class="sidebar-toggle-icon" aria-hidden="true">‹</span>
+        </button>
+        <nav class="main-nav" id="primaryNav" aria-label="Navigasi utama">
+            <a href="dashboard.html"><span class="nav-icon" aria-hidden="true">◫</span><span class="nav-label">Dashboard</span></a>
+            <a href="siswa.html" aria-current="page"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Data Siswa</span></a>
+            <a href="excel.html"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Data Nilai</span></a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">PROFIL AKADEMIK</p>
+                <h1>Data Siswa</h1>
+                <p>Cari NIS atau nama untuk melihat profil dan rincian nilai.</p>
+            </div>
+        </section>
+
+        <div class="notice notice-info">Data ditampilkan langsung dari JavaScript. Halaman ini hanya untuk melihat data.</div>
+        <section class="panel search-panel" aria-labelledby="student-search-title">
+            <h2 id="student-search-title">Cari Siswa</h2>
+            <label class="sr-only" for="studentSearch">Masukkan NIS atau nama siswa</label>
+            <div class="search-control">
+                <input id="studentSearch" type="search" placeholder="Contoh: 1001 atau Taufik" autocomplete="off">
+                <button class="button button-primary" id="searchButton" type="button">Cari</button>
+            </div>
+            <p class="field-hint">Cari berdasarkan NIS atau nama.</p>
+            <div class="student-data-actions">
+                <button class="button button-secondary" id="refreshStudentDataButton" type="button">Muat Ulang Tampilan</button>
+            </div>
+            <p class="field-hint" id="studentDataStatus" role="status"></p>
+        </section>
+
+        <section id="studentProfile" aria-live="polite">
+            <div class="empty-state" id="studentEmpty">Masukkan NIS atau nama siswa untuk melihat profil.</div>
+        </section>
+    </main>
+</body>
+</html>
